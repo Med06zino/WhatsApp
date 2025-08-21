@@ -1,0 +1,237 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #e9edef;
+}
+
+.chat-container {
+    max-width: 800px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(222, 8, 8, 0.12);
+    position: relative; 
+}
+
+.chat-header {
+    background: #075e54;
+    color: white;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    align-items: center;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.header-info {
+    flex: 1;
+}
+
+.header-info h2 {
+    font-size: 18px;
+}
+
+.header-info p {
+    font-size: 12px;
+    color: #eee;
+}
+.header-actions {
+    display: flex;
+
+}
+.header-actions i {
+    cursor: pointer;
+    margin-left: 10px;
+    color: #eee;
+    font-size: 15px;
+}
+.menu-dots {
+    font-size: 10px;
+    margin-left: 15px;
+    cursor: pointer;
+}
+
+.dropdown {
+    position: absolute; 
+    top: 50px; 
+    right: 20px; 
+    background: white;
+    color: black;
+    border-radius: 5px;
+    box-shadow: 0 2px 6px rgba(244, 116, 5, 0.2);
+    z-index: 10;
+    width: 150px; 
+    overflow: hidden; 
+}
+
+.dropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 5px 0;
+}
+
+.dropdown li {
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+.dropdown li:hover {
+    background-color: #f1f1f1;
+}
+
+.hidden {
+    display: none;
+}
+.emoji-picker {
+    position: absolute; 
+    bottom: 80px;
+    right: 20px; 
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    z-index: 20; 
+    width: 200px; 
+    max-height: 150px; 
+    overflow-y: auto; 
+    display: none;
+}
+
+.chat-messages {
+    height: 500px;
+    overflow-y: auto;
+    padding: 20px;
+    background: url('image/bac.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.message {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.message.outgoing {
+    justify-content: flex-end;
+}
+
+.message-bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.incoming .message-bubble {
+    background: white;
+    color: #111;
+    border-radius: 0 15px 15px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 15px;
+}
+
+.outgoing .message-bubble {
+    background: #dcf8c6;
+    color: #111;
+    border-radius: 15px 0 15px 15px;
+}
+
+.message-time {
+    font-size: 10px;
+    color: #666;
+    margin-top: 5px;
+    text-align: right;
+}
+.check-icons {
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.check-icons.received {
+    color: gray;
+}
+
+.check-icons.read {
+    color: #34B7F1; 
+}
+.chat-input {
+    display: flex;
+    padding: 15px;
+    background: #f0f0f0;
+    border-radius: 0 0 10px 10px;
+}
+
+.input-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 20px;
+    padding: 5px 15px;
+    margin-right: 10px;
+}
+
+.message-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 14px;
+    background: transparent;
+}
+
+.emoji-btn, .send-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 5px;
+    color: #075e54;
+}
+
+.send-btn {
+    background: #075e54;
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.send-btn i {
+    font-size: 15px;
+}
+
+.emoji-picker {
+    position: absolute;
+    bottom: 70px;
+    right: 20px;
+    background: rgb(16, 15, 15);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    padding: 10px;
+    display: none;
+}
+
+.typing-indicator {
+    padding: 0 20px 10px;
+    font-size: 12px;
+    color: #666;
+    display: none;
+}

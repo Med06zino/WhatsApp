@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="image/5af09e0a39dd4446ce83f6d278055fde.jpg">
+</head>
+<body>
+    
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+
+    <section class="chat-container">
+        <div class="chat-header">
+            <img src="image/pp.jpg" class="user-avatar" alt="avatar">
+            <div class="header-info">
+                <h2>Mouhamed NIANG</h2>
+                <p>en ligne</p>
+            </div>
+            <div class="header-actions">
+                <i class="fa-solid fa-phone"></i>
+                <i class="fa-solid fa-video"></i>
+                <div class="menu-dots" onclick="toggleMenu()">⋮</div>
+                <div id="dropdown-menu" class="dropdown hidden">
+                    <ul>
+                        <li>Profil</li>
+                        <li>Archiver</li>
+                        <li>Supprimer</li>
+                        <li>Rechercher</li>
+                        <li>Ajouter à la liste</li>
+                        <li>Média</li>
+                        <li>Lien</li>
+                        <li>Document</li>
+                        <li>Mode Silencieux</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="typing-indicator" id="typing">Mouhamed est en train d'écrire...</div>
+
+        <div class="chat-messages" id="messages">
+            <div class="message incoming">
+                <div class="message-bubble">
+                    Bonjour As Salaamou Aleykoum ça va nakamou ?
+                    <div class="message-time">10:00 </div>
+                    <span class="check-icons read">✔✔</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <div class="input-container">
+                <button class="emoji-btn" id="emoji-btn">😀</button>
+                <input type="text" class="message-input" id="message-input" placeholder="Taper un message">
+            </div>
+            <button class="send-btn" id="send-btn">
+                <i class="fa-solid fa-plane"></i>
+            </button>
+        </div>
+
+        <div class="emoji-picker" id="emoji-picker">
+            <!-- Emojis would be added here -->
+        </div>
+
+    </section>
+    <script>
+        const messageInput = document.getElementById('message-input');
+        const sendBtn = document.getElementById('send-btn');
+        const messagesContainer = document.getElementById('messages');
+        const emojiBtn = document.getElementById('emoji-btn');
+        const emojiPicker = document.getElementById('emoji-picker');
+        const typingIndicator = document.getElementById('typing');
+
+        let isTyping = false;
+        let timeout;
+
+        /**
+        * Fonction pour ajouter un message dans le conteneur des messages.
+        * @param {string} content - Le contenu du message.
+        * @param {string} type - Le type de message (ex. "outgoing" ou "incoming").
+        */      
+
+        function addMessage(content, type) {
+        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${type}`;
+        messageDiv.innerHTML = `
+            <div class="message-bubble">
+                ${content}
+                <div class="message-time">${time}</div>
+                <span class="check-icons read">✔✔</span>
+            </div>
+        `;
+        messagesContainer.appendChild(messageDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+        // Simulate received message after 1 second
+        setTimeout(() => {
+            const receivedDiv = document.createElement('div');
+            receivedDiv.className = 'message incoming';
+            receivedDiv.innerHTML = `
+                    <div class="message-bubble">
+                        Merci pour votre message !
+                        <div class="message-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+                    </div>
+                `;
+                messagesContainer.appendChild(receivedDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+        }
+
+        /**
+            * Fonction pour envoyer un message.
+        */
+
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (message) {
+                addMessage(message, 'outgoing');
+                messageInput.value = '';
+
+                // Simuler un message reçu après 1 seconde
+                setTimeout(() => {
+                    addMessage('Merci pour votre message !', 'incoming');
+                }, 1000);
+            }
+        }
+
+        /**
+            * Fonction pour afficher ou cacher le menu déroulant.
+        */
+
+        function toggleMenu() {
+            const menu = document.getElementById("dropdown-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        // Simuler les coches bleues après un délai
+        setTimeout(() => {  
+            const checkIcons = document.querySelector('.check-icons');
+            if (checkIcons) {
+                checkIcons.classList.remove('received');
+                checkIcons.classList.add('read');
+            }
+        }, 5000);
+
+        // Indicateur de saisie
+        messageInput.addEventListener('input', () => {
+            if (!isTyping) {
+                typingIndicator.classList.add('active'); // Ajout d'une classe pour montrer l'indicateur
+                isTyping = true;
+            }
+
+            clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                typingIndicator.classList.remove('active'); // Suppression de la classe après 1 seconde
+                isTyping = false;
+            }, 1000);
+        });
+
+        // Événements pour envoyer un message
+        sendBtn.addEventListener('click', sendMessage);
+            messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Ajouter des émojis au picker dynamiquement
+        const emojis = ['😀', '😂', '😍', '😭', '👍', '👎'];
+            emojis.forEach(emoji => {
+            const emojiBtn = document.createElement('button');
+                emojiBtn.textContent = emoji;
+                emojiBtn.classList.add('emoji');
+                emojiBtn.addEventListener('click', () => {
+                messageInput.value += emoji; 
+                emojiPicker.style.display = 'none';
+            });
+            emojiPicker.appendChild(emojiBtn);
+        });
+
+        // Ouvrir/fermer le sélecteur d'émojis
+            emojiBtn.addEventListener('click', () => {
+            emojiPicker.style.display = emojiPicker.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Fermer le sélecteur d'émojis si on clique à l'extérieur
+        document.addEventListener('click', (e) => {
+            if (emojiPicker && emojiBtn && !emojiBtn.contains(e.target) && !emojiPicker.contains(e.target)) {
+                emojiPicker.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
